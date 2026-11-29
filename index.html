@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>소리의 여백 : 1,300℃ 이후의 시간 | 도예 ASMR 사운드 전시</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500;600&family=Noto+Sans+SC:wght@300;400;500&family=Noto+Serif+KR:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      /* 첨부 사진 기반 편백 우드 & 온천 수증기 베이지 팔레트 */
+      --bg-wood-dark: #211914;
+      --bg-wood-mid: #2d221b;
+      --bg-card: #362921;
+      --bg-elevated: #423329;
+      --text-mist: #f4ede2;
+      --text-warm-gray: #c7b9a7;
+      --accent-amber: #d89f66;
+      --accent-porcelain: #e8e2d7;
+      --accent-water: #9db0a8;
+      --border-wood: rgba(244, 237, 226, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-wood-dark);
+      background-image: 
+        radial-gradient(circle at 50% 0%, rgba(216, 159, 102, 0.09), transparent 55%),
+        radial-gradient(circle at 80% 40%, rgba(157, 176, 168, 0.06), transparent 50%);
+      color: var(--text-mist);
+      font-family: 'Noto Sans KR', 'Noto Sans JP', 'Noto Sans SC', sans-serif;
+      line-height: 1.75;
+      font-weight: 300;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: 'Noto Serif KR', serif;
+      font-weight: 400;
+    }
+
+    /* Scroll Reveal & Wave Motion */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px) scale(0.985);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Header & Sound Toggle */
+    header {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 100;
+      background: rgba(33, 25, 20, 0.86);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-wood);
+    }
+
+    .nav-container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0.9rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.08em;
+      color: var(--text-mist);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent-amber);
+      box-shadow: 0 0 10px var(--accent-amber);
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.3rem;
+    }
+
+    .nav-links a {
+      color: var(--text-warm-gray);
+      text-decoration: none;
+      font-size: 0.88rem;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-amber);
+    }
+
+    /* ASMR Master Toggle Button */
+    .sound-toggle {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--bg-card);
+      border: 1px solid rgba(216, 159, 102, 0.45);
+      color: var(--text-mist);
+      padding: 0.38rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+
+    .sound-toggle.active {
+      background: rgba(216, 159, 102, 0.22);
+      border-color: var(--accent-amber);
+      box-shadow: 0 0 16px rgba(216, 159, 102, 0.25);
+    }
+
+    .sound-bars {
+      display: flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .sound-bars span {
+      width: 2.5px;
+      height: 4px;
+      background: var(--accent-amber);
+      border-radius: 2px;
+      transition: height 0.2s;
+    }
+
+    .sound-toggle.active .sound-bars span {
+      animation: eqWave 0.9s infinite ease-in-out alternate;
+    }
+    .sound-toggle.active .sound-bars span:nth-child(2) { animation-delay: 0.2s; }
+    .sound-toggle.active .sound-bars span:nth-child(3) { animation-delay: 0.4s; }
+
+    @keyframes eqWave {
+      0% { height: 3px; }
+      100% { height: 12px; }
+    }
+
+    .lang-switcher {
+      display: flex;
+      gap: 0.2rem;
+      background: var(--bg-card);
+      padding: 0.2rem;
+      border-radius: 20px;
+      border: 1px solid var(--border-wood);
+    }
+
+    .lang-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-warm-gray);
+      font-size: 0.72rem;
+      padding: 0.22rem 0.52rem;
+      border-radius: 14px;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .lang-btn.active {
+      background: var(--accent-amber);
+      color: var(--bg-wood-dark);
+      font-weight: 500;
+    }
+
+    /* Current Ambient Status Pill */
+    .ambient-indicator {
+      position: fixed;
+      bottom: 1.4rem;
+      right: 1.4rem;
+      z-index: 95;
+      background: rgba(45, 34, 27, 0.92);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(216, 159, 102, 0.35);
+      padding: 0.6rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text-warm-gray);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      cursor: pointer;
+      transition: transform 0.25s;
+    }
+
+    .ambient-indicator:hover {
+      transform: translateY(-2px);
+    }
+
+    /* Hero Section with Warm Mist & Ripples */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 7rem 1.5rem 4rem;
+      overflow: hidden;
+    }
+
+    .mist-glow {
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(216, 159, 102, 0.14) 0%, rgba(157, 176, 168, 0.05) 45%, transparent 70%);
+      filter: blur(20px);
+      pointer-events: none;
+    }
+
+    .ripple-ring {
+      position: absolute;
+      width: 560px;
+      height: 560px;
+      border-radius: 50%;
+      border: 1px solid rgba(244, 237, 226, 0.14);
+      animation: waterRipple 11s infinite ease-out;
+      pointer-events: none;
+    }
+
+    .ripple-ring:nth-child(2) { animation-delay: 3.6s; }
+    .ripple-ring:nth-child(3) { animation-delay: 7.2s; }
+
+    @keyframes waterRipple {
+      0% { transform: scale(0.35); opacity: 0.65; }
+      100% { transform: scale(2.1); opacity: 0; }
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+    }
+
+    .hero-tag {
+      display: inline-block;
+      font-size: 0.8rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-amber);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 5vw, 3.3rem);
+      line-height: 1.32;
+      margin-bottom: 1.4rem;
+      color: var(--text-mist);
+    }
+
+    .hero p {
+      color: var(--text-warm-gray);
+      font-size: clamp(0.95rem, 2vw, 1.08rem);
+      margin-bottom: 2.3rem;
+      word-break: keep-all;
+    }
+
+    .hero-actions {
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--accent-amber);
+      color: var(--bg-wood-dark);
+      padding: 0.88rem 2.2rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 0.94rem;
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn-primary:hover {
+      background: #e5b17c;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(216, 159, 102, 0.3);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(244, 237, 226, 0.07);
+      color: var(--text-mist);
+      border: 1px solid rgba(244, 237, 226, 0.25);
+      padding: 0.88rem 1.8rem;
+      border-radius: 30px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(244, 237, 226, 0.14);
+      border-color: var(--accent-amber);
+    }
+
+    /* Section Base */
+    section {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 5.5rem 1.5rem;
+    }
+
+    .section-header {
+      margin-bottom: 3.2rem;
+      border-left: 2.5px solid var(--accent-amber);
+      padding-left: 1.25rem;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      letter-spacing: 0.16em;
+      color: var(--accent-amber);
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 0.35rem;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: var(--text-mist);
+    }
+
+    /* Philosophy & Master */
+    .philosophy-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .philosophy-text p {
+      color: var(--text-warm-gray);
+      margin-bottom: 1.2rem;
+      word-break: keep-all;
+    }
+
+    .master-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-wood);
+      padding: 2.1rem;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    .master-badge {
+      font-size: 0.76rem;
+      color: var(--accent-amber);
+      background: rgba(216, 159, 102, 0.12);
+      border: 1px solid rgba(216, 159, 102, 0.3);
+      padding: 0.28rem 0.75rem;
+      border-radius: 20px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .master-card h3 {
+      font-size: 1.35rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .master-card p {
+      font-size: 0.92rem;
+      color: var(--text-warm-gray);
+      word-break: keep-all;
+    }
+
+    /* Detailed 4 Sectors Showcase */
+    .sector-list {
+      display: flex;
+      flex-direction: column;
+      gap: 3rem;
+    }
+
+    .sector-detail-card {
+      background: var(--bg-wood-mid);
+      border: 1px solid var(--border-wood);
+      border-radius: 20px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      transition: border-color 0.35s, box-shadow 0.35s;
+    }
+
+    .sector-detail-card:hover,
+    .sector-detail-card.active-sound {
+      border-color: rgba(216, 159, 102, 0.55);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .sector-visual {
+      position: relative;
+      min-height: 290px;
+      background: linear-gradient(135deg, #3b2c22 0%, #241b16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .sector-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.8s ease;
+    }
+
+    .sector-detail-card:hover .sector-visual img {
+      transform: scale(1.04);
+    }
+
+    .visual-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(216, 159, 102, 0.16), rgba(33, 25, 20, 0.92));
+    }
+
+    .sector-info {
+      padding: 2.3rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .sector-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.75rem;
+    }
+
+    .sector-num {
+      font-family: 'Noto Serif KR', serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.14em;
+      color: var(--accent-amber);
+    }
+
+    .play-sound-chip {
+      background: rgba(216, 159, 102, 0.14);
+      border: 1px solid rgba(216, 159, 102, 0.4);
+      color: var(--text-mist);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      transition: all 0.25s;
+    }
+
+    .play-sound-chip:hover {
+      background: var(--accent-amber);
+      color: var(--bg-wood-dark);
+    }
+
+    .sector-info h3 {
+      font-size: 1.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .sector-info p {
+      font-size: 0.93rem;
+      color: var(--text-warm-gray);
+      margin-bottom: 1.2rem;
+      word-break: keep-all;
+    }
+
+    .sound-elements {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .sound-pill {
+      font-size: 0.76rem;
+      color: var(--accent-porcelain);
+      background: rgba(244, 237, 226, 0.07);
+      border: 1px solid rgba(244, 237, 226, 0.12);
+      padding: 0.3rem 0.7rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .sound-pill:hover {
+      background: rgba(216, 159, 102, 0.22);
+    }
+
+    /* Sector 4 Special Floating Porcelain Tub Interactive Stage */
+    .floating-tub-stage {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      min-height: 320px;
+      background: radial-gradient(circle at 50% 45%, #4a392d 0%, #261d17 75%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .hinoki-tub {
+      position: relative;
+      width: 255px;
+      height: 255px;
+      border-radius: 50%;
+      border: 10px solid #a87b51;
+      box-shadow:
+        inset 0 0 35px rgba(255, 238, 210, 0.28),
+        0 18px 40px rgba(0, 0, 0, 0.55),
+        0 0 0 3px #6b4c30;
+      background: radial-gradient(circle at 40% 35%, rgba(235, 226, 210, 0.35), rgba(112, 102, 90, 0.45) 60%, rgba(46, 38, 32, 0.85));
+      overflow: hidden;
+    }
+
+    /* Subtle water mist overlay */
+    .water-mist {
+      position: absolute;
+      inset: -20%;
+      background: radial-gradient(circle, rgba(255, 250, 240, 0.22) 0%, transparent 65%);
+      animation: mistDrift 8s infinite alternate ease-in-out;
+      pointer-events: none;
+    }
+
+    @keyframes mistDrift {
+      0% { transform: translate(-8%, -5%) scale(1); }
+      100% { transform: translate(8%, 6%) scale(1.12); }
+    }
+
+    /* Floating White Porcelain Dishes */
+    .porcelain-dish {
+      position: absolute;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 30%, #ffffff 0%, #ebe5da 65%, #c7beb0 100%);
+      box-shadow:
+        inset 0 -3px 6px rgba(0, 0, 0, 0.14),
+        0 6px 14px rgba(0, 0, 0, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.3s;
+    }
+
+    .porcelain-dish::after {
+      content: '';
+      width: 58%;
+      height: 58%;
+      border-radius: 50%;
+      border: 1px solid rgba(180, 170, 155, 0.45);
+    }
+
+    .dish-1 { width: 46px; height: 46px; top: 44px; left: 54px; animation: floatDish1 7s infinite ease-in-out; }
+    .dish-2 { width: 38px; height: 38px; top: 68px; left: 102px; animation: floatDish2 8.2s infinite ease-in-out; }
+    .dish-3 { width: 52px; height: 52px; top: 112px; left: 66px; animation: floatDish3 9s infinite ease-in-out; }
+    .dish-4 { width: 34px; height: 34px; top: 96px; left: 152px; animation: floatDish1 6.5s infinite reverse ease-in-out; }
+    .dish-5 { width: 42px; height: 42px; top: 154px; left: 124px; animation: floatDish2 7.8s infinite reverse ease-in-out; }
+
+    @keyframes floatDish1 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(12px, 8px) rotate(12deg); }
+    }
+    @keyframes floatDish2 {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      50% { transform: translate(-10px, 11px) rotate(-15deg); }
+    }
+    @keyframes floatDish3 {
+      0%, 100% { transform: translate(0, 0); }
+      50% { transform: translate(9px, -9px); }
+    }
+
+    .tub-ripple {
+      position: absolute;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 250, 240, 0.75);
+      pointer-events: none;
+      animation: tubRippleExpand 1.4s ease-out forwards;
+    }
+
+    @keyframes tubRippleExpand {
+      0% { width: 12px; height: 12px; opacity: 0.9; transform: translate(-50%, -50%); }
+      100% { width: 140px; height: 140px; opacity: 0; transform: translate(-50%, -50%); }
+    }
+
+    .tub-caption {
+      position: absolute;
+      bottom: 12px;
+      font-size: 0.74rem;
+      color: var(--text-warm-gray);
+      background: rgba(33, 25, 20, 0.75);
+      padding: 0.25rem 0.75rem;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+
+    /* Souvenirs / Goods Section */
+    .goods-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.6rem;
+    }
+
+    .goods-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 18px;
+      padding: 2rem 1.7rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.35s, border-color 0.35s;
+    }
+
+    .goods-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-amber);
+    }
+
+    .goods-icon-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 18px;
+      background: rgba(216, 159, 102, 0.12);
+      border: 1px solid rgba(216, 159, 102, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 1.3rem;
+      font-size: 1.7rem;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    .goods-icon-box.shaking {
+      animation: bellShake 0.6s ease-in-out;
+    }
+
+    @keyframes bellShake {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-16deg); }
+      40% { transform: rotate(16deg); }
+      60% { transform: rotate(-10deg); }
+      80% { transform: rotate(10deg); }
+    }
+
+    .goods-tag {
+      font-size: 0.74rem;
+      color: var(--accent-amber);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.4rem;
+      display: block;
+    }
+
+    .goods-card h3 {
+      font-size: 1.22rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .goods-card p {
+      font-size: 0.89rem;
+      color: var(--text-warm-gray);
+      margin-bottom: 1.5rem;
+      word-break: keep-all;
+    }
+
+    .goods-action-btn {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid rgba(216, 159, 102, 0.38);
+      color: var(--text-mist);
+      padding: 0.7rem 1rem;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      transition: all 0.25s;
+    }
+
+    .goods-action-btn:hover,
+    .goods-action-btn.playing {
+      background: var(--accent-amber);
+      color: var(--bg-wood-dark);
+      font-weight: 500;
+    }
+
+    /* Reservation Section */
+    .booking-wrapper {
+      background: var(--bg-card);
+      border: 1px solid var(--border-wood);
+      border-radius: 20px;
+      padding: 2.5rem;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2.5rem;
+    }
+
+    .form-group { margin-bottom: 1.5rem; }
+
+    .form-label {
+      display: block;
+      font-size: 0.9rem;
+      color: var(--text-mist);
+      margin-bottom: 0.65rem;
+    }
+
+    .date-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.45rem;
+    }
+
+    .date-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-wood);
+      color: var(--text-mist);
+      padding: 0.65rem 0.2rem;
+      border-radius: 10px;
+      cursor: pointer;
+      text-align: center;
+      font-size: 0.8rem;
+      transition: all 0.2s;
+    }
+
+    .date-btn span {
+      display: block;
+      font-size: 0.68rem;
+      color: var(--text-warm-gray);
+    }
+
+    .date-btn.selected {
+      background: var(--accent-amber);
+      color: var(--bg-wood-dark);
+      border-color: var(--accent-amber);
+      font-weight: 500;
+    }
+
+    .date-btn.selected span { color: var(--bg-wood-dark); }
+
+    .time-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 0.5rem;
+    }
+
+    .time-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-wood);
+      color: var(--text-mist);
+      padding: 0.6rem 0.4rem;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.84rem;
+      transition: all 0.2s;
+    }
+
+    .time-btn.selected {
+      background: var(--text-mist);
+      color: var(--bg-wood-dark);
+      font-weight: 500;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-wood);
+      color: var(--text-mist);
+      padding: 0.75rem 1rem;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--accent-amber);
+    }
+
+    .summary-panel {
+      background: var(--bg-wood-mid);
+      border-radius: 14px;
+      padding: 1.8rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--border-wood);
+    }
+
+    .summary-panel h3 {
+      font-size: 1.2rem;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid var(--border-wood);
+    }
+
+    .summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.9rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .summary-item span:first-child { color: var(--text-warm-gray); }
+
+    .notice-box {
+      font-size: 0.8rem;
+      color: var(--text-warm-gray);
+      background: rgba(0, 0, 0, 0.22);
+      padding: 0.9rem;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      line-height: 1.55;
+    }
+
+    /* Modal */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 15, 12, 0.84);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 1.5rem;
+    }
+
+    .modal-overlay.active { display: flex; }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 1px solid var(--accent-amber);
+      max-width: 440px;
+      width: 100%;
+      padding: 2.2rem;
+      border-radius: 18px;
+      text-align: center;
+    }
+
+    .ticket-code {
+      font-family: monospace;
+      font-size: 1.1rem;
+      letter-spacing: 0.15em;
+      background: var(--bg-wood-dark);
+      padding: 0.75rem;
+      border-radius: 10px;
+      margin: 1.2rem 0;
+      color: var(--accent-amber);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-wood);
+      padding: 3rem 1.5rem;
+      text-align: center;
+      color: var(--text-warm-gray);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 880px) {
+      .philosophy-grid, .sector-detail-card, .booking-wrapper, .goods-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links { display: none; }
+      .date-grid { grid-template-columns: repeat(4, 1fr); }
+      .time-grid { grid-template-columns: repeat(3, 1fr); }
+      .input-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo">
+        <span class="logo-dot"></span>
+        <span data-i18n="brand">소리의 여백</span>
+      </a>
+      <div class="nav-right">
+        <nav class="nav-links">
+          <a href="#concept" data-i18n="navConcept">전시 철학</a>
+          <a href="#sectors" data-i18n="navSectors">4개의 공간</a>
+          <a href="#goods" data-i18n="navGoods">전시 기념품</a>
+          <a href="#booking" data-i18n="navBooking">사전 예매</a>
+        </nav>
+
+        <!-- Master ASMR Background Sound Toggle -->
+        <button type="button" class="sound-toggle" id="masterSoundBtn" onclick="toggleMasterSound()">
+          <div class="sound-bars"><span></span><span></span><span></span></div>
+          <span id="soundToggleText">ASMR 배경음 OFF</span>
+        </button>
+
+        <div class="lang-switcher">
+          <button class="lang-btn active" onclick="setLang('ko')">KO</button>
+          <button class="lang-btn" onclick="setLang('en')">EN</button>
+          <button class="lang-btn" onclick="setLang('ja')">JP</button>
+          <button class="lang-btn" onclick="setLang('zh')">CN</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Floating Current Room Sound Indicator -->
+  <div class="ambient-indicator" onclick="toggleMasterSound()" title="클릭하여 배경 사운드 ON/OFF">
+    <span>🎧</span>
+    <span id="currentRoomLabel">배경 사운드 꺼짐 (클릭하여 공간 ASMR 켜기)</span>
+  </div>
+
+  <!-- Hero Section -->
+  <section class="hero" data-room="0">
+    <div class="mist-glow"></div>
+    <div class="ripple-ring"></div>
+    <div class="ripple-ring"></div>
+    <div class="ripple-ring"></div>
+    <div class="hero-content reveal">
+      <span class="hero-tag" data-i18n="heroTag">SENSORY CERAMIC ASMR EXHIBITION</span>
+      <h1 data-i18n="heroTitle">불이 꺼진 뒤, 비로소 단단해지는 시간</h1>
+      <p data-i18n="heroDesc">
+        따뜻한 편백 수조 위를 유영하는 백자의 청명한 울림과 1,300도 가마의 숨결.<br>
+        각 공간을 클릭하고 스크롤하며 도자기가 건네는 ASMR 사운드 테라피를 경험해 보세요.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn-primary" onclick="enableSoundAndScroll()">
+          <span>🔊</span>
+          <span data-i18n="heroSoundCta">ASMR 사운드 켜고 관람 시작</span>
+        </button>
+        <a href="#booking" class="btn-secondary" data-i18n="heroCta">관람 회차 예매하기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Philosophy & Master Section -->
+  <section id="concept" data-room="0">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="conceptLabel">PHILOSOPHY & HERITAGE</span>
+      <h2 data-i18n="conceptTitle">식어가는 과정이 완성하는 도자기, 그리고 휴식</h2>
+    </div>
+    <div class="philosophy-grid reveal">
+      <div class="philosophy-text">
+        <p data-i18n="conceptP1">
+          흙은 1,300도의 뜨거운 불길을 견디는 것만으로 도자기가 되지 않습니다. 가마의 불이 꺼지고 천천히 식어가는 '냉각의 시간'을 거쳐야만 비로소 단단하고 영롱한 기물로 완성됩니다.
+        </p>
+        <p data-i18n="conceptP2">
+          과열된 사회 속 쉼 없이 달려야만 가치 있다고 믿는 현대인들에게, 도자기가 빚어지는 소리와 수면 위 파동이 어우러진 온전한 '식어가는 여백'을 선물합니다.
+        </p>
+      </div>
+      <div class="master-card">
+        <span class="master-badge" data-i18n="masterBadge">대한민국 명장 제367호 · 경기도 무형문화재 제41호 사기장</span>
+        <h3 data-i18n="masterName">서광수 명장 협업 사운드 아카이브</h3>
+        <p data-i18n="masterDesc">
+          전통 발물레와 망댕이 장작가마의 원초적 소리를 현장에서 직접 채집했습니다. 기준에 미치지 못하는 기물은 미련 없이 깨뜨리는 장인정신을 통해 '실수해도 괜찮다, 털어내고 다시 시작하자'는 내러티브를 전합니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 Sectors Detailed Section -->
+  <section id="sectors">
+    <div class="section-header reveal">
+      <span class="section-label" data-i18n="sectorsLabel">EXHIBITION SECTORS</span>
+      <h2 data-i18n="sectorsTitle">스크롤과 클릭으로 듣는 네 개의 공간</h2>
+    </div>
+
+    <div class="sector-list">
+      <!-- Sector 1 -->
+      <article class="sector-detail-card reveal" data-room="1">
+        <div class="sector-visual">
+          <img src="sector1.jpg" alt="Sector 1 흙과 손의 호흡" onerror="this.style.display='none'" />
+          <div class="visual-fallback" style="z-index:-1;">
+            <span style="font-size:2rem; margin-bottom:0.5rem;">🏺</span>
+            <span style="font-size:0.85rem; color:var(--text-warm-gray);">SECTOR 01 · 전통 발물레 성형 공간</span>
+          </div>
+        </div>
+        <div class="sector-info">
+          <div>
+            <div class="sector-meta">
+              <span class="sector-num">SECTOR 01 · FORMING</span>
+              <button type="button" class="play-sound-chip" onclick="triggerOneShotSound(1)">
+                ▶ <span data-i18n="listenSample">물레·흙 소리 듣기</span>
+              </button>
+            </div>
+            <h3 data-i18n="s1Title">흙과 손의 호흡 (성형의 소리)</h3>
+            <p data-i18n="s1Desc">
+              장인의 발끝에서 시작되는 전통 발물레의 묵직한 회전 리듬, 물레질에 쓰이는 맑은 물소리, 태토와 손바닥이 맞닿아 기형을 올리는 부드러운 마찰음, 그리고 반건조된 굽을 깎아내는 사각거림을 입체 음향으로 구현한 첫 번째 공간입니다.
+            </p>
+          </div>
+          <div class="sound-elements">
+            <span class="sound-pill" onclick="triggerOneShotSound(1)">#발물레_회전음</span>
+            <span class="sound-pill" onclick="triggerOneShotSound(1)">#물레질_물방울</span>
+            <span class="sound-pill" onclick="triggerOneShotSound
